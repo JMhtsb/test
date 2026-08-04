@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>研修参加用ページ</title>
+  <style>
+    body { font-family: sans-serif; background: #f0f2f5; margin: 0; padding: 20px; color: #333; }
+    .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    h2 { font-size: 18px; margin-top: 0; color: #1a73e8; }
+    input[type="text"] { width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; margin-bottom: 10px; }
+    button { width: 100%; padding: 12px; background: #1a73e8; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:active { background: #1557b0; }
+    .poll-btn { background: #f1f3f4; color: #333; margin-bottom: 8px; text-align: left; border: 1px solid #dadce0; }
+    .poll-btn:hover { background: #e8eaed; }
+  </style>
+</head>
+<body>
+
+  <!-- コメント投稿フォーム -->
+  <div class="card">
+    <h2>💬 弾幕コメントを送る</h2>
+    <input type="text" id="commentInput" placeholder="コメントを入力（例：なるほど！）">
+    <button onclick="sendData('comment', document.getElementById('commentInput').value)">送信</button>
+  </div>
+
+  <!-- 簡易アンケート -->
+  <div class="card">
+    <h2>📊 アンケート（今日の理解度は？）</h2>
+    <button class="poll-btn" onclick="sendData('poll', 'よく理解できた')">👍 よく理解できた</button>
+    <button class="poll-btn" onclick="sendData('poll', '普通・まあまあ')">👌 普通・まあまあ</button>
+    <button class="poll-btn" onclick="sendData('poll', '難しかった')">🤔 難しかった</button>
+  </div>
+
+<script>
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbwJUmb-s_GDQ5B_z8mRpQW3cty7EdFpKNQwOUm5qzsdG82wp0kOshnZwZ6YgDF1u6jU/exec";
+
+  async function sendData(type, value) {
+    if (!value) return;
+    try {
+      await fetch(GAS_URL, {
+        method: "POST",
+        body: JSON.stringify({ type: type, value: value })
+      });
+      if(type === 'comment') document.getElementById('commentInput').value = '';
+      alert('送信しました！');
+    } catch(e) {
+      alert('送信に失敗しました');
+    }
+  }
+</script>
+</body>
+</html>
